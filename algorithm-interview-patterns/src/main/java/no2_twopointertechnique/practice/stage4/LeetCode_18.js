@@ -23,3 +23,48 @@
  * @Author gm
  * @Date 2026/4/2 15:00
  */
+
+// [1,0,-1,0,-2,2]
+// [-2,-1,0,0,1,2]
+
+/**
+ * @param {number[]} nums
+ * @param {number} target
+ * @return {number[][]}
+ */
+
+var fourSum = function (nums, target) {
+  const res = [];
+  const n = nums.length;
+  if (n < 4) return res;
+
+  nums.sort((a, b) => a - b);
+
+  for (let i = 0; i < n - 3; i++) {
+    if (i > 0 && nums[i] === nums[i - 1]) continue; // 第 1 个数去重
+
+    for (let j = i + 1; j < n - 2; j++) {
+      if (j > i + 1 && nums[j] === nums[j - 1]) continue; // 第 2 个数去重
+
+      let l = j + 1,
+        r = n - 1;
+      while (l < r) {
+        const sum = nums[i] + nums[j] + nums[l] + nums[r];
+        if (sum === target) {
+          res.push([nums[i], nums[j], nums[l], nums[r]]);
+          l++;
+          r--;
+          while (l < r && nums[l] === nums[l - 1]) l++; // 第 3 个数去重
+          while (l < r && nums[r] === nums[r + 1]) r--; // 第 4 个数去重
+        } else if (sum < target) {
+          l++;
+        } else {
+          r--;
+        }
+      }
+    }
+  }
+  return res;
+};
+
+fourSum([1, 0, -1, 0, -2, 2], 0);

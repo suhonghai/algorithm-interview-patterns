@@ -26,20 +26,25 @@
  * @return {number}
  */
 var trap = function (height) {
-  let l = 0, r = height.length - 1;
-  let lMax = 0, rMax = 0;     // 当前左/右指针走过范围内的最高柱子
-  let ans = 0;
-
-  while (l < r) {
-    if (height[l] < height[r]) {          // 左边更矮 → 结算左端这一格
-      if (height[l] >= lMax) lMax = height[l];   // 自己就是最高的，接不住水
-      else ans += lMax - height[l];
-      l++;
-    } else {                              // 右边更矮或相等 → 结算右端
-      if (height[r] >= rMax) rMax = height[r];
-      else ans += rMax - height[r];
-      r--;
+  let right = height.length - 1;
+  let left = 0;
+  let leftMax = 0;
+  let rightMax = 0;
+  let sum = 0;
+  while (left < right) {
+    if (height[left] <= height[right]) {
+      if (leftMax < height[left]) leftMax = height[left];
+      else {
+        sum += leftMax - height[left];
+      }
+      left++;
+    } else {
+      if (rightMax < height[right]) rightMax = height[right];
+      else {
+        sum += rightMax - height[right];
+      }
+      right--;
     }
   }
-  return ans;
+  return sum
 };

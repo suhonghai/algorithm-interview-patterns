@@ -28,26 +28,31 @@
  * @Date 2026/4/2 15:00
  */
 
-const isAlnum = c => {
+const isAlnum = (c) => {
   const code = c.charCodeAt(0);
-  return (code >= 48 && code <= 57) ||   // '0'-'9'
-         (code >= 65 && code <= 90) ||   // 'A'-'Z'
-         (code >= 97 && code <= 122);    // 'a'-'z'
+  return '0'.charCodeAt(0)<=code &&code <= '9'.charCodeAt(0) ||
+  'a'.charCodeAt(0)<=code&&code<= 'z'.charCodeAt(0) ||
+  'A'.charCodeAt(0)<=code&&code<= 'Z'.charCodeAt(0)
+
+  // return (
+  //   (48 <= code && code <= 57) ||
+  //   (65 <= code && code <= 90) ||
+  //   (97 <= code && code <= 122)
+  // );
 };
 
-/**
- * @param {string} s
- * @return {boolean}
- */
 var isPalindrome = function (s) {
-  let i = 0, j = s.length - 1;
-
-  while (i < j) {
-    while (i < j && !isAlnum(s[i])) i++;   // 左指针跳过非字母数字
-    while (i < j && !isAlnum(s[j])) j--;   // 右指针跳过非字母数字
-    if (s[i].toLowerCase() !== s[j].toLowerCase()) return false;
-    i++;
-    j--;
+  let left = 0;
+  let right = s.length - 1;
+  while (left < right) {
+    while (left < right && !isAlnum(s[left])) left++;
+    while (left < right && !isAlnum(s[right])) right--;
+    if (s[left].toLowerCase() !== s[right].toLowerCase()) {
+      return false;
+    } else {
+      left++;
+      right--;
+    }
   }
   return true;
 };

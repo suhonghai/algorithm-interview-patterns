@@ -27,6 +27,7 @@
  * @param {number[]} nums
  * @return {void} 原地修改，不用返回值
  */
+// 0111102
 var sortColors = function (nums) {
   let p0 = 0;                    // [0, p0) 全是 0
   let p2 = nums.length - 1;      // (p2, n-1] 全是 2

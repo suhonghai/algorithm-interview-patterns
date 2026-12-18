@@ -52,6 +52,7 @@ var longestOnes = function (nums, k) {
       if (nums[left] === 0) zeros--;
       left++;
     }
+    // nums.length-1-left+1 = nums.length - left
   }
   return nums.length - left;      // 最大窗口长度
 };
